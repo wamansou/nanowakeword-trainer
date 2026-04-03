@@ -1,0 +1,88 @@
+# =============================================================================
+# NanoWakeWord Training Configuration
+# =============================================================================
+# Edit the values below then run:
+#   uv run python main.py create-config   (generates the full training config)
+#   uv run python main.py train           (starts training)
+#   uv run python main.py all             (data download + config + train)
+# =============================================================================
+
+# -- Wake Word ----------------------------------------------------------------
+target_phrase: "Hey TARS"      # The phrase you want to detect
+model_name: "hey_tars_v1"     # Name used for output folder & files
+
+# -- Paths --------------------------------------------------------------------
+output_dir: "./trained_models"
+data_dir: "./data"
+
+# -- Model Architecture -------------------------------------------------------
+model_type: "dnn"              # Model type (dnn)
+layer_size: 32                 # Hidden layer width
+n_blocks: 3                    # Number of DNN blocks
+dropout_prob: 0.2
+
+# -- Training -----------------------------------------------------------------
+steps: 20000                   # Total training steps
+stabilization_steps: 10000
+learning_rate_max: 0.001
+optimizer_type: "adamw"
+lr_scheduler_type: "onecycle"
+weight_decay: 0.01
+momentum: 0.9
+num_workers: 8                 # DataLoader workers for training & feature extraction
+
+# -- Synthetic Data Generation ------------------------------------------------
+positive_samples: 2500         # Number of positive TTS samples
+adversarial_neg_samples: 5000  # Auto-adversarial negatives
+phoneme_neg_samples: 3000      # Phoneme-based hard negatives
+custom_negatives:              # Phrases that sound like "Hey TARS" but aren't
+  - "hey stars"
+  - "hey cars"
+  - "hey bars"
+  - "hey mars"
+  - "hey jars"
+  - "hey"
+  - "hey there"
+  - "hey Siri"
+  - "hey Google"
+  - "hey Alexa"
+  - "TARS"
+  - "stars"
+  - "hey parts"
+  - "hey darts"
+  - "hey cards"
+custom_neg_repeat_each: 10     # How many times to repeat each custom phrase
+
+# -- Augmentation --------------------------------------------------------------
+augmentation:
+  min_snr_in_db: -10.0
+  max_snr_in_db: 20.0
+  rir_prob: 0.3                # Use RIR data we downloaded
+  pitch_prob: 0.2
+  min_pitch_semitones: -2.0
+  max_pitch_semitones: 2.0
+  gain_prob: 0.9
+  min_gain_in_db: -6.0
+  max_gain_in_db: 6.0
+  colored_noise_prob: 0.1
+  bg_noise_prob: 0.3           # Use background noise we downloaded
+
+# -- Pipeline Switches ---------------------------------------------------------
+generate_clips: true           # Generate new TTS clips for the new phrase
+transform_clips: true          # Extract features from clips
+train_model: true
+overwrite: false               # New model name, no overwrite needed
+
+# -- Advanced (rarely need to change) -----------------------------------------
+augmentation_batch_size: 64    # 5090 has plenty of headroom
+feature_gen_cpu_ratio: 1.0
+checkpoint_averaging_top_k: 5
+checkpointing:
+  enabled: true
+  interval_steps: 1000
+  limit: 2
+early_stopping_patience: 0
+main_delta: 0.0001
+onnx_opset_version: 17
+ema_alpha: 0.01
+debug_mode: true

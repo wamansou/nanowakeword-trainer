@@ -1,0 +1,17 @@
+[project]
+name = "nanowakeword-trainer"
+version = "0.1.0"
+description = "Training pipeline for NanoWakeWord custom wake word models"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "nanowakeword[train] @ git+https://github.com/arcosoph/nanowakeword.git",
+    "piper-tts",
+    "datasets",
+    "huggingface-hub",
+    "requests",
+    "tqdm",
+    "pyyaml",
+    "setuptools",
+    "pyaudio>=0.2.14",
+]
