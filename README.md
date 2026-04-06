@@ -20,7 +20,7 @@ This project adapts the [official Colab training notebook](https://github.com/ar
 
 ```bash
 # Clone the repo
-git clone https://github.com/YOUR_USERNAME/nanowakeword-trainer.git
+git clone https://github.com/wamansou/nanowakeword-trainer.git
 cd nanowakeword-trainer
 
 # 1. Download training datasets (RIR + background noise)
